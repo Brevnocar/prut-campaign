@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.vite/
+*.local
+.DS_Store
+Thumbs.db
+*.log
+playwright-report/
+test-results/
+scripts/geo/
+scripts/images-meta.json
+scripts/commons-results*.txt
