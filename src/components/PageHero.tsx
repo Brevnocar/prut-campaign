@@ -84,7 +84,7 @@ export function SectionHero({ section, facts }: Props) {
         </div>
 
         {facts && (
-          <div className="mt-10 grid grid-cols-2 gap-px border-t border-cream/15 bg-cream/15 sm:grid-cols-3">
+          <div className="mt-10 grid grid-cols-1 gap-px border-t border-cream/15 bg-cream/15 min-[480px]:grid-cols-2 sm:grid-cols-3">
             {facts.map((fact) => (
               <div key={fact.label} className="bg-ink/80 px-5 py-4">
                 <p className="font-ui text-[9px] uppercase tracking-[0.18em] text-gold-light/70">{fact.label}</p>
