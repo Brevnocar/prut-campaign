@@ -47,7 +47,7 @@ export function SectionHero({ section, facts }: Props) {
             <div className="mb-5 flex items-center gap-4">
               <span className="font-display text-[19px] italic text-gold-light">Раздел {section.roman}</span>
               <span className="h-px w-16 bg-gold/50" />
-              <span className="eyebrow eyebrow-light">Прутский поход · 1711</span>
+              <span className="eyebrow eyebrow-light hidden sm:inline">Прутский поход · 1711</span>
             </div>
             <h1 className="display max-w-2xl text-[clamp(42px,6vw,80px)] text-cream">{section.title}</h1>
             <p className="mt-6 max-w-xl font-body text-[clamp(16px,1.35vw,19px)] leading-relaxed text-cream/72">
