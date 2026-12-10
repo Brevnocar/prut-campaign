@@ -1,4 +1,4 @@
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { Layout } from './components/Layout';
 import { Home } from './pages/Home';
 import { Background } from './pages/Background';
@@ -17,9 +17,21 @@ import { NotFound } from './pages/NotFound';
 
 const basename = import.meta.env.BASE_URL.replace(/\/$/, '');
 
+// GitHub Pages serves route folders with a trailing slash. React Router's
+// explicit routes do not match that form, so normalise it before rendering.
+function NormalizeTrailingSlash() {
+  const location = useLocation();
+  if (location.pathname !== '/' && location.pathname.endsWith('/')) {
+    const next = `${location.pathname.replace(/\/+$/, '')}${location.search}${location.hash}`;
+    return <Navigate to={next} replace />;
+  }
+  return null;
+}
+
 export default function App() {
   return (
     <BrowserRouter basename={basename}>
+      <NormalizeTrailingSlash />
       <Layout>
         <Routes>
           <Route path="/" element={<Home />} />
