@@ -21,7 +21,7 @@ export function ArticleShell({
   const next = index < sections.length - 1 ? sections[index + 1] : null;
 
   return (
-    <div className="container-archive grid grid-cols-1 gap-12 py-14 lg:grid-cols-[210px_minmax(0,820px)] lg:justify-center lg:gap-20 lg:py-20">
+    <div className="container-archive grid grid-cols-1 gap-12 py-14 lg:grid-cols-[200px_minmax(0,860px)] lg:justify-center lg:gap-16 lg:py-20 2xl:grid-cols-[200px_minmax(0,860px)_minmax(220px,1fr)] 2xl:justify-normal xl:gap-12">
       <aside className="lg:sticky lg:top-28 lg:h-fit">
         <p className="eyebrow">В этом разделе</p>
         <nav className="mt-4 flex flex-wrap gap-2 pb-2 lg:flex-col lg:flex-nowrap lg:gap-0 lg:pb-0" aria-label="Содержание раздела">
@@ -35,7 +35,7 @@ export function ArticleShell({
             </a>
           ))}
         </nav>
-        <div className="mt-8 hidden border-t border-gold/30 pt-5 lg:block">
+        <div className="mt-8 hidden border-t border-gold/30 pt-5 lg:block 2xl:hidden">
           <p className="font-ui text-[9px] uppercase tracking-[0.18em] text-gold-dim">Источники раздела</p>
           <ul className="mt-3 space-y-2">
             {sourceLinks.map((s) => (
@@ -56,6 +56,24 @@ export function ArticleShell({
 
       <article className="article-content min-w-0">
         {children}
+
+        <div className="mt-12 border-t border-gold/30 pt-5 lg:hidden">
+          <p className="font-ui text-[9px] uppercase tracking-[0.18em] text-gold-dim">Источники раздела</p>
+          <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+            {sourceLinks.map((s) => (
+              <li key={s.href}>
+                <a
+                  href={s.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-body text-[13px] leading-snug text-muted underline decoration-gold/40 underline-offset-2 transition-colors hover:text-burgundy"
+                >
+                  {s.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
 
         <div className="mt-16 border-t border-gold/35 pt-6">
           <p className="eyebrow">Проверка и продолжение</p>
@@ -103,6 +121,33 @@ export function ArticleShell({
           )}
         </nav>
       </article>
+
+      <aside className="hidden 2xl:block">
+        <div className="sticky top-28 border-l border-gold/30 pl-7">
+          <p className="font-ui text-[9px] uppercase tracking-[0.18em] text-gold-dim">Источники раздела</p>
+          <ul className="mt-4 space-y-3">
+            {sourceLinks.map((s) => (
+              <li key={s.href}>
+                <a
+                  href={s.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-body text-[13px] leading-snug text-muted underline decoration-gold/40 underline-offset-2 transition-colors hover:text-burgundy"
+                >
+                  {s.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-8 border border-gold/30 bg-paper/25 p-4">
+            <p className="font-ui text-[8.5px] uppercase tracking-[0.16em] text-burgundy">Как читать архив</p>
+            <p className="mt-2 font-body text-[12.5px] leading-relaxed text-muted">
+              Ссылки ведут к документам, исследованиям и музейным карточкам. Даты в источниках могут
+              отличаться на 11 дней — это разница старого и нового стиля.
+            </p>
+          </div>
+        </div>
+      </aside>
     </div>
   );
 }

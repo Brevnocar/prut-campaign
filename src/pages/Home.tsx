@@ -67,7 +67,7 @@ export function Home() {
               initial={{ opacity: 0, y: 28 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.85, delay: 0.08 }}
-              className="display mt-6 text-[clamp(54px,8.6vw,116px)] text-cream"
+              className="display mt-6 text-[clamp(54px,8.6vw,150px)] text-cream"
             >
               Прутский
               <span className="block italic text-gold-light">поход</span>
@@ -130,7 +130,7 @@ export function Home() {
             initial={{ opacity: 0, x: 30 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 1, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="relative mx-auto w-full max-w-[430px] lg:max-w-none"
+            className="relative mx-auto w-full max-w-[430px] lg:ml-auto lg:mr-0 lg:max-w-[640px]"
           >
             <div className="relative">
               <div className="frame-portrait frame-portrait-dark">

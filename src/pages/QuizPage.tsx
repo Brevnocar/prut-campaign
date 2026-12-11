@@ -15,9 +15,9 @@ export function QuizPage() {
       />
 
       <section className="py-12 lg:py-16">
-        <div className="container-archive grid gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16">
+        <div className="container-archive grid gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16 xl:grid-cols-[minmax(0,1040px)_minmax(300px,1fr)]">
           <Quiz />
-          <aside className="lg:sticky lg:top-28 lg:h-fit">
+          <aside className="lg:sticky lg:top-28 lg:h-fit lg:max-w-[440px]">
             <div className="border border-gold/35 bg-paper/20 p-5">
               <p className="eyebrow">Перед началом</p>
               <p className="mt-3 font-body text-[13.5px] leading-relaxed text-muted">
